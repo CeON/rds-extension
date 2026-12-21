@@ -35,30 +35,29 @@ public class RdsCitationFormatsConverter extends AbstractCitationFormatsConverte
     @Override
     public String toString(CitationData data, Locale locale, boolean escapeHtml) {
         CitationBuilder citation = new CitationBuilder(escapeHtml)
-                .value(data.getAuthorsString()).endPart(": ")
+                .value(data.getAuthorsString()).add(": ").endPart(EMPTY)
                 .value(data.getTitle())
-                .add(getConstant(CitationConstants.DATA, locale)).endPart(". ");
+                .add(getConstant(CitationConstants.DATA, locale)).add(". ").endPart(EMPTY);
         if (!data.getProducers().isEmpty()) {
-            citation.value(joinProducers(data, locale)).endPartEmpty()
-                    .add(", ").value(data.getProductionPlace()).endPartEmpty()
-                    .add(", ").value(data.getProductionDate()).endPartEmpty()
-                    .endPart(". ");
+            citation.value(joinProducers(data, locale)).endPart(EMPTY)
+                    .add(", ").value(data.getProductionPlace()).endPart(EMPTY)
+                    .add(", ").value(data.getProductionDate()).add(". ").endPart(EMPTY);
         }
         citation.value(data.getOtherIds().stream()
                     .filter(StringUtils::isNotBlank)
-                    .collect(joining(", "))).endPart(". ")
-                .value(joinDistributors(data, locale)).endPart()
+                    .collect(joining(", "))).add(". ").endPart(EMPTY)
+                .value(joinDistributors(data, locale)).add(", ").endPart(EMPTY)
                 .value(data.getRootDataverseName())
-                    .add(getConstant(CitationConstants.PUBLISHER, locale)).endPart()
-                .rawValue(data.getYear()).endPart(". ");
+                    .add(getConstant(CitationConstants.PUBLISHER, locale)).add(", ").endPart(EMPTY)
+                .rawValue(data.getYear()).add(". ").endPart(EMPTY);
         String pid = extractPIDUrl(data.getPersistentId());
 
-        citation.urlValue(pid, pid).endPartEmpty()
-                .add(", ").rawValue(data.getVersion()).endPartEmpty();
+        citation.urlValue(pid, pid).endPart(EMPTY)
+                .add(", ").rawValue(data.getVersion()).endPart(EMPTY);
 
         if (shouldAddFileName(data)) {
             citation.add(", ").value(data.getFileTitle()).add(getConstant(CitationConstants.FILE_NAME, locale))
-                    .endPartEmpty();
+                    .endPart(EMPTY);
         }
         return citation.toString();
     }
