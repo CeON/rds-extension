@@ -399,6 +399,67 @@ class RdsCitationFormatsConverterTest {
     }
 
     @Test
+    @DisplayName("Should create citation for data without distributors")
+    void toString__no_distributors() {
+
+        // given
+        CitationData citationData = createFullCitationData();
+        citationData.getDistributors().clear();
+
+
+        // when
+        String citation = converter.toString(citationData, TEST_LOCALE, false);
+
+        // then
+        assertThat(citation)
+                .isEqualTo("Author, The First; Author, The Second: Title [data]. " +
+                        "Producer 1, ABC [producer], Producer 2, BCD [producer], Warsaw, 2001. " +
+                        "OtherId1, OtherId2, OtherId3. " +
+                        "Dataverse [publisher], 2019. https://doi.org/10.18150/ZENON, V1");
+    }
+
+    @Test
+    @DisplayName("Should create citation for data without publisher")
+    void toString__no_publisher() {
+
+        // given
+        CitationData citationData = createFullCitationData();
+        citationData.setRootDataverseName(null);
+
+
+        // when
+        String citation = converter.toString(citationData, TEST_LOCALE, false);
+
+        // then
+        assertThat(citation)
+                .isEqualTo("Author, The First; Author, The Second: Title [data]. " +
+                        "Producer 1, ABC [producer], Producer 2, BCD [producer], Warsaw, 2001. " +
+                        "OtherId1, OtherId2, OtherId3. Distributor 1 [distributor], Distributor 2 [distributor], " +
+                        "2019. https://doi.org/10.18150/ZENON, V1");
+    }
+
+    @Test
+    @DisplayName("Should create citation for data without distributors and publisher")
+    void toString__no_distributors_and_publisher() {
+
+        // given
+        CitationData citationData = createFullCitationData();
+        citationData.getDistributors().clear();
+        citationData.setRootDataverseName(null);
+
+
+        // when
+        String citation = converter.toString(citationData, TEST_LOCALE, false);
+
+        // then
+        assertThat(citation)
+                .isEqualTo("Author, The First; Author, The Second: Title [data]. " +
+                        "Producer 1, ABC [producer], Producer 2, BCD [producer], Warsaw, 2001. " +
+                        "OtherId1, OtherId2, OtherId3. " +
+                        "2019. https://doi.org/10.18150/ZENON, V1");
+    }
+
+    @Test
     @DisplayName("Should create citation with translated constants for different locale")
     void toString__different_locale() {
 
